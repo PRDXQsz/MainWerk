@@ -1,7 +1,9 @@
+import Link from "next/link";
+
 export default function Impressum() {
   return (
     <main style={{maxWidth:760,margin:"80px auto",padding:"0 24px",lineHeight:1.8}}>
-      <a href="/">← Zurück zu Main-Werk</a>
+      <Link href="/">← Zurück zu Main-Werk</Link>
       <h1>Impressum</h1>
       <p><strong>Hinweis:</strong> Diese Seite ist ein Platzhalter und muss vor Veröffentlichung vollständig mit den tatsächlichen Unternehmensangaben ergänzt werden.</p>
       <h2>Angaben gemäß § 5 DDG</h2>
