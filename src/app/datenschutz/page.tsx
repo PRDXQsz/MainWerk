@@ -1,7 +1,9 @@
+import Link from "next/link";
+
 export default function Datenschutz() {
   return (
     <main style={{maxWidth:760,margin:"80px auto",padding:"0 24px",lineHeight:1.8}}>
-      <a href="/">← Zurück zu Main-Werk</a>
+      <Link href="/">← Zurück zu Main-Werk</Link>
       <h1>Datenschutzhinweise</h1>
       <p><strong>Wichtig:</strong> Dies ist ausdrücklich nur ein Platzhalter, keine fertige Datenschutzerklärung. Vor Veröffentlichung müssen die tatsächlichen Verarbeitungen, Dienste, Verantwortlichen und Kontaktangaben geprüft und ergänzt werden.</p>
       <h2>Verantwortlicher</h2>
