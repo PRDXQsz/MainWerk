@@ -15,5 +15,62 @@ const services=[
 export default function ServiceExplorer(){const [active,setActive]=useState(0),[details,setDetails]=useState(true),[direction,setDirection]=useState(1);const start=useRef<number|null>(null);const item=services[active],Icon=item.icon;
  function go(n:number){setDirection(n>active?1:-1);setActive((n+services.length)%services.length);setDetails(true)}
  function end(x:number){if(start.current===null)return;const d=x-start.current;start.current=null;if(Math.abs(d)>48)go(active+(d<0?1:-1))}
- return <section className="explorer-section"><div className="explorer-top"><div><div className="eyebrow">Entdecke die Möglichkeiten</div><h2>Welche Aufgabe<br/><em>steht bei dir an?</em></h2></div><p>Wische durch die Karten oder tippe eine Leistung an. Öffne die Details, um zu sehen, was dahintersteckt.</p></div><div className="service-tabs" aria-label="Leistung auswählen">{services.map((s,i)=><button key={s.name} className={i===active?"selected":""} onClick={()=>{setActive(i);setDetails(true)}} aria-pressed={i===active}><span>{String(i+1).padStart(2,"0")}</span>{s.name}</button>)}</div><div className="swipe-area" onTouchStart={e=>{start.current=e.touches[0].clientX}} onTouchEnd={e=>end(e.changedTouches[0].clientX)}><article className={"swipe-card direction-"+direction} key={item.name}><div className="swipe-card-heading"><div className="swipe-icon"><Icon size={28}/></div><span className="swipe-count">{String(active+1).padStart(2,"0")} <i>/ {String(services.length).padStart(2,"0")}</i></span></div><div className="eyebrow">{item.tag}</div><h3>{item.name}</h3><p className="swipe-intro">{item.intro}</p><button className="details-toggle" onClick={()=>setDetails(!details)} aria-expanded={details}>{details?"Details schließen":"Was ist dabei?"}<ChevronDown className={details?"turned":""} size={17}/></button>{details&&<div className="service-details"><h4>Was wir gemeinsam abstimmen</h4><ul>{item.includes.map(x=><li key={x}><Check size={16}/>{x}</li>)}</ul><p className="scope-note">{item.note}</p></div>}<div className="swipe-card-footer"><span><MapPin size={15}/> Rhein-Main-Gebiet</span><a className="button" href={"https://dienstleistungen-mainwerk.de/buchen?leistung="+encodeURIComponent(item.name)}>Diese Leistung anfragen <ArrowRight size={17}/></a></div></article></div><div className="swipe-controls"><button onClick={()=>go(active-1)} aria-label="Vorherige Leistung"><ArrowLeft/></button><div className="swipe-dots">{services.map((s,i)=><button key={s.name} className={i===active?"on":""} aria-label={s.name} onClick={()=>{setActive(i);setDetails(true)}}/></div><span className="swipe-hint">Wischen zum Wechseln</span><button onClick={()=>go(active+1)} aria-label="Nächste Leistung"><ArrowRight/></button></div><div className="service-process"><div><span>01</span><h3>Du beschreibst die Aufgabe</h3><p>Erzähl uns, was gemacht werden soll, wo die Arbeit anfällt und was dir wichtig ist.</p></div><div><span>02</span><h3>Wir klären den Rahmen</h3><p>Wir besprechen Rückfragen, Material, Aufwand und ob die Aufgabe zu unserem Angebot passt.</p></div><div><span>03</span><h3>Du erhältst eine klare Rückmeldung</h3><p>Erst nach Abstimmung bestätigst du den Auftrag. Eine Anfrage allein ist noch kein verbindlicher Termin.</p></div></div><div className="service-faq"><div className="eyebrow">Gut zu wissen</div><h2>Erst fragen.<br/><em>Dann klar vereinbaren.</em></h2><details><summary>Kann ich mehrere Leistungen zusammen anfragen?</summary><p>Ja. Beschreibe im Anfrageformular alle Aufgaben. Wir melden uns, um Umfang und Reihenfolge gemeinsam zu klären.</p></details><details><summary>Ist der Termin nach dem Absenden schon fest?</summary><p>Nein. Du sendest zunächst eine unverbindliche Anfrage. Main-Werk meldet sich persönlich; erst mit der gemeinsamen Bestätigung steht der Termin.</p></details><details><summary>Was kostet eine Leistung?</summary><p>Der Preis hängt von Aufgabe, Umfang, Ort, Material und Zugänglichkeit ab. Wir klären die relevanten Punkte vor einer verbindlichen Beauftragung.</p></details></div></section>
+ return (
+  <section className="explorer-section">
+   <div className="explorer-top">
+    <div><div className="eyebrow">Entdecke die Möglichkeiten</div><h2>Welche Aufgabe<br/><em>steht bei dir an?</em></h2></div>
+    <p>Wische durch die Karten oder tippe eine Leistung an. Öffne die Details, um zu sehen, was dahintersteckt.</p>
+   </div>
+   <div className="service-tabs" aria-label="Leistung auswählen">
+    {services.map((service,index)=>(
+     <button key={service.name} className={index===active?"selected":""} onClick={()=>{setActive(index);setDetails(true)}} aria-pressed={index===active}>
+      <span>{String(index+1).padStart(2,"0")}</span>{service.name}
+     </button>
+    ))}
+   </div>
+   <div className="swipe-area" onTouchStart={event=>{start.current=event.touches[0].clientX}} onTouchEnd={event=>end(event.changedTouches[0].clientX)}>
+    <article className={"swipe-card direction-"+direction} key={item.name}>
+     <div className="swipe-card-heading">
+      <div className="swipe-icon"><Icon size={28}/></div>
+      <span className="swipe-count">{String(active+1).padStart(2,"0")} <i>/ {String(services.length).padStart(2,"0")}</i></span>
+     </div>
+     <div className="eyebrow">{item.tag}</div>
+     <h3>{item.name}</h3>
+     <p className="swipe-intro">{item.intro}</p>
+     <button className="details-toggle" onClick={()=>setDetails(!details)} aria-expanded={details}>
+      {details?"Details schließen":"Was ist dabei?"}<ChevronDown className={details?"turned":""} size={17}/>
+     </button>
+     {details&&(
+      <div className="service-details">
+       <h4>Was wir gemeinsam abstimmen</h4>
+       <ul>{item.includes.map(point=><li key={point}><Check size={16}/>{point}</li>)}</ul>
+       <p className="scope-note">{item.note}</p>
+      </div>
+     )}
+     <div className="swipe-card-footer">
+      <span><MapPin size={15}/> Rhein-Main-Gebiet</span>
+      <a className="button" href={"https://dienstleistungen-mainwerk.de/buchen?leistung="+encodeURIComponent(item.name)}>Diese Leistung anfragen <ArrowRight size={17}/></a>
+     </div>
+    </article>
+   </div>
+   <div className="swipe-controls">
+    <button onClick={()=>go(active-1)} aria-label="Vorherige Leistung"><ArrowLeft/></button>
+    <div className="swipe-dots">{services.map((service,index)=><button key={service.name} className={index===active?"on":""} aria-label={service.name} onClick={()=>{setActive(index);setDetails(true)}}/>)}</div>
+    <span className="swipe-hint">Wischen zum Wechseln</span>
+    <button onClick={()=>go(active+1)} aria-label="Nächste Leistung"><ArrowRight/></button>
+   </div>
+   <div className="service-process">
+    <div><span>01</span><h3>Du beschreibst die Aufgabe</h3><p>Erzähl uns, was gemacht werden soll, wo die Arbeit anfällt und was dir wichtig ist.</p></div>
+    <div><span>02</span><h3>Wir klären den Rahmen</h3><p>Wir besprechen Rückfragen, Material, Aufwand und ob die Aufgabe zu unserem Angebot passt.</p></div>
+    <div><span>03</span><h3>Du erhältst eine klare Rückmeldung</h3><p>Erst nach Abstimmung bestätigst du den Auftrag. Eine Anfrage allein ist noch kein verbindlicher Termin.</p></div>
+   </div>
+   <div className="service-faq">
+    <div className="eyebrow">Gut zu wissen</div><h2>Erst fragen.<br/><em>Dann klar vereinbaren.</em></h2>
+    <details><summary>Kann ich mehrere Leistungen zusammen anfragen?</summary><p>Ja. Beschreibe im Anfrageformular alle Aufgaben. Wir melden uns, um Umfang und Reihenfolge gemeinsam zu klären.</p></details>
+    <details><summary>Ist der Termin nach dem Absenden schon fest?</summary><p>Nein. Du sendest zunächst eine unverbindliche Anfrage. Main-Werk meldet sich persönlich; erst mit der gemeinsamen Bestätigung steht der Termin.</p></details>
+    <details><summary>Was kostet eine Leistung?</summary><p>Der Preis hängt von Aufgabe, Umfang, Ort, Material und Zugänglichkeit ab. Wir klären die relevanten Punkte vor einer verbindlichen Beauftragung.</p></details>
+   </div>
+  </section>
+ );
+
 }
