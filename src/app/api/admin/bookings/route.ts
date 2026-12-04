@@ -1,0 +1,3 @@
+import {NextRequest,NextResponse} from "next/server";
+import {adminToken,env,unauthorized} from "../_auth";
+export async function GET(req:NextRequest){try{const token=await adminToken(req);if(!token)return unauthorized();const {url,key}=env();const r=await fetch(url+"/rest/v1/booking_requests?select=*&order=created_at.desc",{headers:{apikey:key,Authorization:"Bearer "+token},cache:"no-store"});const data=await r.json();if(!r.ok)return NextResponse.json({error:"Buchungen konnten nicht geladen werden."},{status:r.status});return NextResponse.json({bookings:data})}catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Adminzugang nicht verfügbar."},{status:503})}}

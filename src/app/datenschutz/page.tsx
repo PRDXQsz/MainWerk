@@ -1,9 +1,8 @@
 import Link from "next/link";
-export default function Datenschutz() {
-  return <main className="legal-page"><Link href="/">← Zurück zu Main-Werk</Link><h1>Datenschutzhinweise</h1>
-    <p><strong>Wichtig:</strong> Dies ist ausdrücklich nur ein Platzhalter, keine fertige Datenschutzerklärung. Vor Veröffentlichung müssen die tatsächlichen Verarbeitungen, Dienste, Verantwortlichen und Kontaktangaben geprüft und ergänzt werden.</p>
-    <h2>Verantwortlicher</h2><p>[Vollständiger Name / Unternehmensname]<br />[Anschrift]<br />[E-Mail-Adresse]</p>
-    <h2>Hosting und Server-Logfiles</h2><p>Hier die konkret eingesetzte Hosting-Infrastruktur und die dabei verarbeiteten Daten, Zwecke und Rechtsgrundlagen aufführen.</p>
-    <h2>Kontaktaufnahme</h2><p>Hier erläutern, wie Anfragen per E-Mail oder Telefon verarbeitet und wie lange sie gespeichert werden.</p>
-    <h2>Analyse</h2><p>Auf dieser Website ist derzeit keine Nutzungsanalyse aktiviert.</p></main>;
-}
+export default function Datenschutz(){return <main className="legal-page"><Link href="/">← Zurück zu Main-Werk</Link><h1>Datenschutzhinweise</h1>
+<p><strong>Vor Veröffentlichung vervollständigen:</strong> Die verantwortliche Person, Anschrift, Rechtsgrundlagen und konkrete Aufbewahrungsfristen müssen noch vom Betreiber ergänzt und geprüft werden. Dieser Text ist daher noch keine fertige Datenschutzerklärung.</p>
+<h2>Verantwortlicher</h2><p>[Vollständiger Name / Unternehmensname]<br/>[Anschrift]<br/>info@dienstleistungen-mainwerk.de</p>
+<h2>Terminanfragen</h2><p>Wenn du das Anfrageformular verwendest, werden Name, E-Mail-Adresse, optional Telefonnummer, gewünschte Leistung, Ort, Wunschtermin und deine Nachricht an Supabase übermittelt und dort gespeichert, damit Main-Werk die Anfrage bearbeiten und beantworten kann. Bitte sende keine besonders sensiblen Angaben über das Formular. Wunschtermin und Anfrage sind unverbindlich; Main-Werk bestätigt Termine separat.</p>
+<h2>Hosting und technische Daten</h2><p>Die Website wird über Vercel bereitgestellt. Beim Seitenaufruf können technische Verbindungsdaten in Server- und Sicherheitsprotokollen verarbeitet werden. Die Datenbank und der Authentifizierungsdienst für Buchungsanfragen werden von Supabase bereitgestellt. Vor Veröffentlichung sind Anbieterangaben, Rechtsgrundlagen, Speicherfristen und gegebenenfalls Auftragsverarbeitungsverträge zu prüfen und zu ergänzen.</p>
+<h2>Adminbereich</h2><p>Der geschützte Adminbereich nutzt Supabase Auth zur Anmeldung per E-Mail und Passwort. Der Zugriff auf Buchungsdaten ist auf das freigeschaltete Main-Werk Konto beschränkt.</p>
+<h2>Kontakt</h2><p>Fragen zum Datenschutz: info@dienstleistungen-mainwerk.de. Ergänze hier vor Veröffentlichung außerdem die zuständige verantwortliche Person sowie deine Aufbewahrungs- und Löschfristen.</p></main>}

@@ -1,0 +1,3 @@
+import SiteShell from "../site-shell";
+import BookingForm from "../booking-form";
+export default function Buchen(){return <SiteShell active="buchen"><section className="page-hero booking-head"><div className="eyebrow">Terminanfrage · Main-Werk</div><h1>Wunsch reinschicken.<br/><em>Gemeinsam planen.</em></h1><p>Schick uns deine Anfrage. Wir prüfen die Angaben und melden uns persönlich, um einen passenden Termin zu bestätigen.</p><div className="booking-hint">Deine Anfrage ist zunächst unverbindlich. Der Termin gilt erst nach Bestätigung durch Main-Werk.</div></section><BookingForm/></SiteShell>}
