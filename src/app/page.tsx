@@ -4,8 +4,8 @@ import PromiseCarousel from "./promise-carousel";
 
 const services = [
   "Hausmeisterservice",
-  "Montagearbeiten",
   "Kleinreparaturen",
+  "Montagearbeiten",
   "Maler- & Ausbesserungsarbeiten",
   "Trockenbauarbeiten",
   "Entrümpelungen & Haushaltsauflösungen",

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
-  ArrowRight, ArrowUpRight, Check, House, Hammer, Wrench,
+  ArrowLeft, ArrowRight, ArrowUpRight, Check, House, Hammer, Wrench,
   Paintbrush, Layers3, PackageOpen, MapPin
 } from "lucide-react";
 
@@ -17,15 +17,6 @@ const services = [
     note: "Aufgaben, Häufigkeit und Reaktionszeiten klären wir vorab individuell."
   },
   {
-    name: "Montagearbeiten",
-    icon: Hammer,
-    category: "Aufbauen & montieren",
-    short: "Möbelmontage und ausgewählte Aufbauarbeiten.",
-    intro: "Möbel und ausgewählte Einrichtungsgegenstände montieren lassen, ohne dich allein durch die Anleitung zu kämpfen.",
-    includes: ["Möbelmontage nach Herstellerangaben", "Aufbau vorbereiteter Einrichtungsgegenstände", "Abstimmung zu Wand, Untergrund und Befestigung"],
-    note: "Elektro-, Gas- und Wasseranschlüsse sind nicht Teil einer Montageanfrage. Umfang und Machbarkeit prüfen wir vorher."
-  },
-  {
     name: "Kleinreparaturen",
     icon: Wrench,
     category: "Kleine Dinge angehen",
@@ -33,6 +24,15 @@ const services = [
     intro: "Wenn etwas klemmt, locker ist oder nicht mehr richtig schließt, beschreibst du das Problem – wir besprechen den nächsten sinnvollen Schritt.",
     includes: ["Kleine Ausbesserungen im und am Gebäude", "Prüfen und Nachstellen einfacher Beschläge", "Material- und Zeitbedarf gemeinsam klären"],
     note: "Bei sicherheitsrelevanten oder zulassungspflichtigen Arbeiten empfehlen wir einen passenden Fachbetrieb."
+  },
+  {
+    name: "Montagearbeiten",
+    icon: Hammer,
+    category: "Aufbauen & montieren",
+    short: "Möbelmontage und ausgewählte Aufbauarbeiten.",
+    intro: "Möbel und ausgewählte Einrichtungsgegenstände montieren lassen, ohne dich allein durch die Anleitung zu kämpfen.",
+    includes: ["Möbelmontage nach Herstellerangaben", "Aufbau vorbereiteter Einrichtungsgegenstände", "Abstimmung zu Wand, Untergrund und Befestigung"],
+    note: "Elektro-, Gas- und Wasseranschlüsse sind nicht Teil einer Montageanfrage. Umfang und Machbarkeit prüfen wir vorher."
   },
   {
     name: "Maler- & Ausbesserungsarbeiten",
@@ -65,8 +65,31 @@ const services = [
 
 export default function ServiceExplorer() {
   const [active, setActive] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const detailsRef = useRef<HTMLElement>(null);
   const item = services[active];
   const ActiveIcon = item.icon;
+
+  function selectService(index: number) {
+    setActive(index);
+    window.requestAnimationFrame(() => {
+      detailsRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
+    });
+  }
+
+  function scrollCarousel(direction: -1 | 1) {
+    const track = carouselRef.current;
+    if (!track) return;
+    const card = track.querySelector<HTMLElement>(".service-carousel-card");
+    const step = card ? card.offsetWidth + 14 : track.clientWidth * 0.8;
+    track.scrollBy({
+      left: direction * step,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }
 
   return (
     <section className="explorer-section">
@@ -75,37 +98,70 @@ export default function ServiceExplorer() {
           <div className="eyebrow">Entdecke die Möglichkeiten</div>
           <h2>Welche Aufgabe<br /><em>steht bei dir an?</em></h2>
         </div>
-        <p>Wähle einen Leistungsbereich aus. Du erhältst einen kurzen Überblick und kannst direkt eine unverbindliche Anfrage starten.</p>
+        <p>Wische oder scrolle seitlich durch die Leistungen. Tippe auf eine Karte – wir führen dich direkt zu den passenden Details.</p>
       </div>
 
-      <div className="service-choice-grid" aria-label="Leistungsbereich auswählen">
-        {services.map((service, index) => {
-          const Icon = service.icon;
-          const selected = index === active;
-          return (
-            <button
-              type="button"
-              key={service.name}
-              className={"service-choice" + (selected ? " is-active" : "")}
-              onClick={() => setActive(index)}
-              aria-pressed={selected}
-            >
-              <span className="service-choice-top">
-                <span className="service-choice-index">{String(index + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
-                <span className="service-choice-icon"><Icon size={22} strokeWidth={1.7} /></span>
-              </span>
-              <span className="service-choice-name">{service.name}</span>
-              <span className="service-choice-short">{service.short}</span>
-              <span className="service-choice-bottom">
-                <span>{selected ? "Ausgewählt" : "Details ansehen"}</span>
-                <ArrowUpRight size={17} />
-              </span>
-            </button>
-          );
-        })}
+      <div className="service-carousel-shell">
+        <div
+          className="service-carousel-track"
+          aria-label="Leistungen – horizontal scrollbares Karussell"
+          ref={carouselRef}
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowRight") {
+              event.preventDefault();
+              scrollCarousel(1);
+            }
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              scrollCarousel(-1);
+            }
+          }}
+        >
+          {services.map((service, index) => {
+            const Icon = service.icon;
+            const selected = index === active;
+            return (
+              <button
+                type="button"
+                key={service.name}
+                className={"service-carousel-card" + (selected ? " is-active" : "")}
+                onClick={() => selectService(index)}
+                aria-pressed={selected}
+                aria-controls="service-detail"
+              >
+                <span className="service-carousel-card-top">
+                  <span className="service-carousel-index">{String(index + 1).padStart(2, "0")} <i>/ {String(services.length).padStart(2, "0")}</i></span>
+                  <span className="service-carousel-icon"><Icon size={23} strokeWidth={1.7} /></span>
+                </span>
+                <span className="service-carousel-name">{service.name}</span>
+                <span className="service-carousel-short">{service.short}</span>
+                <span className="service-carousel-card-bottom">
+                  <span>{selected ? "Ausgewählt" : "Details ansehen"}</span>
+                  <ArrowUpRight size={17} />
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <article className="service-feature" aria-live="polite">
+      <div className="service-carousel-controls">
+        <span className="service-carousel-hint">Seitlich wischen oder scrollen</span>
+        <span className="service-carousel-position">{String(active + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
+        <div className="service-carousel-arrows">
+          <button type="button" onClick={() => scrollCarousel(-1)} aria-label="Karussell nach links scrollen"><ArrowLeft size={18} /></button>
+          <button type="button" onClick={() => scrollCarousel(1)} aria-label="Karussell nach rechts scrollen"><ArrowRight size={18} /></button>
+        </div>
+      </div>
+
+      <article
+        className="service-feature"
+        id="service-detail"
+        ref={detailsRef}
+        aria-live="polite"
+        aria-label={"Details zu " + item.name}
+      >
         <div className="service-feature-main">
           <div className="service-feature-topline">
             <span className="eyebrow">Leistung {String(active + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
