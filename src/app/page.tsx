@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, Check, Sparkles } from "lucide-react";
 import SiteShell from "./site-shell";
 import PromiseCarousel from "./promise-carousel";
+import ReviewCarousel from "./review-carousel";
 
 const services = [
   "Hausmeisterservice",
@@ -58,6 +59,7 @@ export default function Home() {
       </section>
 
       <PromiseCarousel />
+      <ReviewCarousel />
 
       <section className="booking-banner">
         <div>
