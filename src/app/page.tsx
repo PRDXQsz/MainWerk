@@ -9,7 +9,6 @@ const services = [
   "Maler- & Ausbesserungsarbeiten",
   "Trockenbauarbeiten",
   "Entrümpelungen & Haushaltsauflösungen",
-  "Grabpflege",
 ];
 
 export default function Home() {

@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 import {ArrowRight,Check} from "lucide-react";
-const services=["Hausmeisterservice","Montagearbeiten","Kleinreparaturen","Maler- & Ausbesserungsarbeiten","Trockenbauarbeiten","Entrümpelungen & Haushaltsauflösungen","Grabpflege","Sonstige Anfrage"];
+const services=["Hausmeisterservice","Montagearbeiten","Kleinreparaturen","Maler- & Ausbesserungsarbeiten","Trockenbauarbeiten","Entrümpelungen & Haushaltsauflösungen","Sonstige Anfrage"];
 export default function BookingForm(){
  const [state,setState]=useState(""),[busy,setBusy]=useState(false);
  async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setState("");const f=e.currentTarget;const d=Object.fromEntries(new FormData(f).entries());try{const r=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});const j=await r.json();if(!r.ok)throw new Error(j.error||"Das hat leider nicht geklappt.");setState("success");f.reset()}catch(err){setState(err instanceof Error?err.message:"Verbindung fehlgeschlagen. Bitte später erneut versuchen.")}finally{setBusy(false)}}

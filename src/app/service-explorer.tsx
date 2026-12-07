@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Check, House, Hammer, Wrench,
-  Paintbrush, Layers3, PackageOpen, Sparkles, MapPin
+  Paintbrush, Layers3, PackageOpen, MapPin
 } from "lucide-react";
 
 const services = [
@@ -61,15 +61,6 @@ const services = [
     includes: ["Besichtigung oder genaue Beschreibung des Umfangs", "Sortieren und Tragen nach vereinbartem Plan", "Entsorgungsweg und mögliche Zusatzkosten vorher klären"],
     note: "Keine pauschalen Festpreise ohne Kenntnis der Menge, Zugänge und Entsorgungsart."
   },
-  {
-    name: "Grabpflege",
-    icon: Sparkles,
-    category: "Sorgfältig betreut",
-    short: "Respektvolle Pflege nach individueller Absprache.",
-    intro: "Pflege und Instandhaltung einer Grabstätte mit respektvollem Umgang und einem vorher gemeinsam besprochenen Umfang.",
-    includes: ["Saisonale Pflege nach vereinbartem Rhythmus", "Pflanzen und kleinere Pflegearbeiten nach Absprache", "Klärung besonderer Vorgaben des Friedhofs"],
-    note: "Leistungsumfang und Häufigkeit richten sich nach deinen Wünschen und den örtlichen Vorgaben."
-  }
 ];
 
 export default function ServiceExplorer() {
