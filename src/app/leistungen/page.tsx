@@ -1,3 +1,3 @@
 import SiteShell from "../site-shell";
 import ServiceExplorer from "../service-explorer";
-export default function Leistungen(){return <SiteShell active="leistungen"><section className="page-hero"><div className="eyebrow">Leistungen · Main-Werk</div><h1>Eine helfende Hand<br/><em>für viele Aufgaben.</em></h1><p>Von der Montage bis zur Grundstückspflege: Hier siehst du, was hinter unseren Leistungen steckt. Wähle eine Karte aus, lies die Details und frag unverbindlich an.</p></section><ServiceExplorer/></SiteShell>}
+export default function Leistungen(){return <SiteShell active="leistungen"><section className="page-hero"><div className="eyebrow">Leistungen · Main-Werk</div><h1>Eine helfende Hand<br/><em>für viele Aufgaben.</em></h1><p>Von der Montage bis zur Entrümpelung: Hier siehst du, was hinter unseren Leistungen steckt. Wähle eine Karte aus, lies die Details und frag unverbindlich an.</p></section><ServiceExplorer/></SiteShell>}
