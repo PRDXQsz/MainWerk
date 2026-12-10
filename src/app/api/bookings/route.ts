@@ -120,7 +120,7 @@ export async function POST(req: NextRequest) {
       "",
       "Nachricht:",
       message,
-    ].join("\\n");
+    ].join("\n");
 
     const customerMessage = [
       "Hallo " + name + ",",
@@ -137,7 +137,7 @@ export async function POST(req: NextRequest) {
       "Viele Grüße",
       "Dein MainWerk-Team",
       "info@dienstleistungen-mainwerk.de",
-    ].join("\\n");
+    ].join("\n");
 
     const results = await Promise.allSettled([
       sendEmail(apiKey, email, "Wir haben deine Anfrage erhalten – MainWerk", customerMessage),
