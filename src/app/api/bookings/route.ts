@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
     const date = text(body.preferred_date, 10);
     const time = text(body.preferred_time, 5);
 
-    if (name.length < 2 || !/^\\S+@\\S+\\.\\S+$/.test(email) ||
+    if (name.length < 2 || !/^\S+@\S+\.\S+$/.test(email) ||
         !services.includes(service) || message.length < 10) {
       return NextResponse.json({ error: "Bitte prüfe deine Angaben." }, { status: 400 });
     }
