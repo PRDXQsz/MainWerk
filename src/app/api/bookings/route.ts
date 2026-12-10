@@ -58,8 +58,8 @@ export async function POST(req: NextRequest) {
         !services.includes(service) || message.length < 10) {
       return NextResponse.json({ error: "Bitte prüfe deine Angaben." }, { status: 400 });
     }
-    if ((date && !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) ||
-        (time && !/^\\d{2}:\\d{2}$/.test(time))) {
+    if ((date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) ||
+        (time && !/^\d{2}:\d{2}$/.test(time))) {
       return NextResponse.json({ error: "Bitte prüfe Wunschtag und Uhrzeit." }, { status: 400 });
     }
 
